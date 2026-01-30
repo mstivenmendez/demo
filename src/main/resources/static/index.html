@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pago y Factura</title>
+</head>
+<body>
+
+<h2>Pago en línea</h2>
+
+<button onclick="pagar()">Pagar $150</button>
+
+<script>
+function pagar() {
+    fetch('/pagos/pagar', {
+        method: 'POST'
+    })
+    .then(res => res.json())
+    .then(facturaId => {
+        alert("Pago exitoso. Se descargará tu factura.");
+
+        // Redirigir para descargar el PDF automáticamente
+        window.location.href = "/facturas/" + facturaId;
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Ocurrió un error en el pago.");
+    });
+}
+</script>
+
+</body>
+</html>
